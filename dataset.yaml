@@ -4,30 +4,39 @@ standard_version: "0.1"
 id: cps-asec
 kind: survey   # STANDARD.md §2.1: survey, administrative or portal
 title: "Current Population Survey, Annual Social and Economic Supplement (CPS ASEC)"
+short_title: CPS ASEC
 publisher:
   name: "U.S. Census Bureau (for the Bureau of Labor Statistics)"
+  short_name: Census
   url: "https://www.census.gov/"
 url: "https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html"
-description: "The March supplement to the monthly Current Population Survey, conducted by the Census Bureau for the Bureau of Labor Statistics: income, poverty, work experience, health insurance and living arrangements of the US civilian noninstitutional population."
-citation: "U.S. Census Bureau and U.S. Bureau of Labor Statistics, Current Population Survey, Annual Social and Economic Supplement (CPS ASEC), public-use file, \u003cyear\u003e, \u003chttps://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html\u003e, accessed on \u003cdate\u003e."
+scope: "chosen for research on income, poverty and living arrangements, including identifiers for linking the files and survey weights"
+description: "The CPS ASEC is an annual supplement to the monthly Current Population Survey, conducted by the Census Bureau for the Bureau of Labor Statistics from February to April each year: income, poverty, work experience, health insurance and living arrangements of the US civilian noninstitutional population. Income, poverty and work experience are for the calendar year before the ASEC year: the 2025 ASEC reports 2024 income."
+citation: "U.S. Census Bureau and U.S. Bureau of Labor Statistics, Current Population Survey, Annual Social and Economic Supplement (CPS ASEC), public-use file, [ASEC year], https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html, accessed on [date]."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
 # to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
 # shipping anything that depends on it.
 terms:
   url: https://www.census.gov/about/policies.html
-  summary: 'Allen Downey decided on 2026-11-19 that data, documentation and metadata ship and that LLM processing is allowed, with a Census Bureau credit as the notice. Users must still not try to identify any person or household. What the sources say: the public-use files are federal works
-    (17 U.S.C. 105), and the ASEC pages state no restriction on use or redistribution. Census''s terms
-    for its data API (https://www.census.gov/data/developers/about/terms-of-service.html) carry the Title
-    13 obligations: don''t use the data to identify any person or household, don''t link it with other
-    data to identify anyone, and report an inadvertent identification. Citation: https://www.census.gov/about/policies/citation.html.'
-  notice: 'Source: U.S. Census Bureau, Current Population Survey, Annual Social and Economic Supplement, public-use files. Conclusions drawn from these data are the user''s own responsibility.'
+  summary: >
+    Census states no terms of use on the CPS ASEC download page. Its citation guidance
+    (https://www.census.gov/about/policies/citation.html) recommends citing the data and says
+    that conclusions drawn from them are the user's own responsibility. Its data API terms
+    (https://www.census.gov/data/developers/about/terms-of-service.html), which cover data
+    taken through the API rather than downloaded files, bar using the data, alone or with
+    other data, to identify any person or household.
+  basis: >
+    The public-use files and their documentation are works of the US government, which
+    copyright doesn't protect (17 U.S.C. 105), and the ASEC pages state no restriction on
+    use or redistribution, so the data, the documentation and pdt-cps-asec's records of
+    them may be shared, citing Census as the source.
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: '2026-11-19'
+  reviewed_on: '2026-11-29'
 dimensions:
   wave:
     label: ASEC year
@@ -48,7 +57,12 @@ releases:
   - cps-asec-2019-techdoc
   tables:
   - id: household
-    label: Household records
+    label: Household file
+    description: >
+      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
+      coded "Noninterview household", a household weight of 0, and no family or person rows.
+      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
+      unweighted count or average over this file includes them unless you filter them out.
     sources:
     - cps-asec-2019-csv
     - cps-asec-2019-dictionary
@@ -57,13 +71,15 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2019.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar19.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2019.csv in the same download) are for person
+        records only; there are none for household records. Census's technical documentation
+        (cpsmar19.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: family
-    label: Family records
+    label: Family file
     sources:
     - cps-asec-2019-csv
     - cps-asec-2019-dictionary
@@ -79,13 +95,15 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2019.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar19.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2019.csv in the same download) are for person
+        records only; there are none for family records. Census's technical documentation
+        (cpsmar19.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: person
-    label: Person records
+    label: Person file
     sources:
     - cps-asec-2019-csv
     - cps-asec-2019-dictionary
@@ -109,6 +127,7 @@ releases:
       - PH_SEQ
       - PEPAR1
       table: person
+      description: the person's first parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -119,6 +138,7 @@ releases:
       - PH_SEQ
       - PEPAR2
       table: person
+      description: the person's second parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -128,11 +148,14 @@ releases:
     design:
       weights:
       - MARSUPWT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2019.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar19.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. For standard errors, Census
+        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2019.csv in the
+        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
+        include: the variance is 4/160 times the sum of the squared differences between each
+        replicate estimate and the full-sample estimate. Census also publishes generalized
+        variance parameters (cpsmar19.pdf, "Replicate Weighting" and "Generalized Variance
+        Parameters"). Weights have two implied decimals, which an extract divides out.
 - id: '2020'
   label: CPS ASEC 2020 public-use file (income in 2019)
   reference_period:
@@ -147,7 +170,12 @@ releases:
   - cps-asec-2020-techdoc
   tables:
   - id: household
-    label: Household records
+    label: Household file
+    description: >
+      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
+      coded "Noninterview household", a household weight of 0, and no family or person rows.
+      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
+      unweighted count or average over this file includes them unless you filter them out.
     sources:
     - cps-asec-2020-csv
     - cps-asec-2020-dictionary
@@ -156,13 +184,15 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2020.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar20.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2020.csv in the same download) are for person
+        records only; there are none for household records. Census's technical documentation
+        (cpsmar20.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: family
-    label: Family records
+    label: Family file
     sources:
     - cps-asec-2020-csv
     - cps-asec-2020-dictionary
@@ -178,13 +208,15 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2020.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar20.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2020.csv in the same download) are for person
+        records only; there are none for family records. Census's technical documentation
+        (cpsmar20.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: person
-    label: Person records
+    label: Person file
     sources:
     - cps-asec-2020-csv
     - cps-asec-2020-dictionary
@@ -208,6 +240,7 @@ releases:
       - PH_SEQ
       - PEPAR1
       table: person
+      description: the person's first parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -218,6 +251,7 @@ releases:
       - PH_SEQ
       - PEPAR2
       table: person
+      description: the person's second parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -227,11 +261,14 @@ releases:
     design:
       weights:
       - MARSUPWT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2020.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar20.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. For standard errors, Census
+        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2020.csv in the
+        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
+        include: the variance is 4/160 times the sum of the squared differences between each
+        replicate estimate and the full-sample estimate. Census also publishes generalized
+        variance parameters (cpsmar20.pdf, "Replicate Weighting" and "Generalized Variance
+        Parameters"). Weights have two implied decimals, which an extract divides out.
 - id: '2021'
   label: CPS ASEC 2021 public-use file (income in 2020)
   reference_period:
@@ -246,7 +283,12 @@ releases:
   - cps-asec-2021-techdoc
   tables:
   - id: household
-    label: Household records
+    label: Household file
+    description: >
+      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
+      coded "Noninterview household", a household weight of 0, and no family or person rows.
+      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
+      unweighted count or average over this file includes them unless you filter them out.
     sources:
     - cps-asec-2021-csv
     - cps-asec-2021-dictionary
@@ -255,13 +297,15 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2021.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar21.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2021.csv in the same download) are for person
+        records only; there are none for household records. Census's technical documentation
+        (cpsmar21.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: family
-    label: Family records
+    label: Family file
     sources:
     - cps-asec-2021-csv
     - cps-asec-2021-dictionary
@@ -277,13 +321,15 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2021.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar21.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2021.csv in the same download) are for person
+        records only; there are none for family records. Census's technical documentation
+        (cpsmar21.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: person
-    label: Person records
+    label: Person file
     sources:
     - cps-asec-2021-csv
     - cps-asec-2021-dictionary
@@ -307,6 +353,7 @@ releases:
       - PH_SEQ
       - PEPAR1
       table: person
+      description: the person's first parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -317,6 +364,7 @@ releases:
       - PH_SEQ
       - PEPAR2
       table: person
+      description: the person's second parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -326,11 +374,14 @@ releases:
     design:
       weights:
       - MARSUPWT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2021.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar21.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. For standard errors, Census
+        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2021.csv in the
+        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
+        include: the variance is 4/160 times the sum of the squared differences between each
+        replicate estimate and the full-sample estimate. Census also publishes generalized
+        variance parameters (cpsmar21.pdf, "Replicate Weighting" and "Generalized Variance
+        Parameters"). Weights have two implied decimals, which an extract divides out.
 - id: '2022'
   label: CPS ASEC 2022 public-use file (income in 2021)
   reference_period:
@@ -345,7 +396,12 @@ releases:
   - cps-asec-2022-techdoc
   tables:
   - id: household
-    label: Household records
+    label: Household file
+    description: >
+      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
+      coded "Noninterview household", a household weight of 0, and no family or person rows.
+      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
+      unweighted count or average over this file includes them unless you filter them out.
     sources:
     - cps-asec-2022-csv
     - cps-asec-2022-dictionary
@@ -354,13 +410,15 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2022.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar22.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2022.csv in the same download) are for person
+        records only; there are none for household records. Census's technical documentation
+        (cpsmar22.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: family
-    label: Family records
+    label: Family file
     sources:
     - cps-asec-2022-csv
     - cps-asec-2022-dictionary
@@ -376,13 +434,15 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2022.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar22.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2022.csv in the same download) are for person
+        records only; there are none for family records. Census's technical documentation
+        (cpsmar22.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: person
-    label: Person records
+    label: Person file
     sources:
     - cps-asec-2022-csv
     - cps-asec-2022-dictionary
@@ -406,6 +466,7 @@ releases:
       - PH_SEQ
       - PEPAR1
       table: person
+      description: the person's first parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -416,6 +477,7 @@ releases:
       - PH_SEQ
       - PEPAR2
       table: person
+      description: the person's second parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -425,11 +487,14 @@ releases:
     design:
       weights:
       - MARSUPWT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2022.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar22.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. For standard errors, Census
+        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2022.csv in the
+        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
+        include: the variance is 4/160 times the sum of the squared differences between each
+        replicate estimate and the full-sample estimate. Census also publishes generalized
+        variance parameters (cpsmar22.pdf, "Replicate Weighting" and "Generalized Variance
+        Parameters"). Weights have two implied decimals, which an extract divides out.
 - id: '2023'
   label: CPS ASEC 2023 public-use file (income in 2022)
   reference_period:
@@ -444,7 +509,12 @@ releases:
   - cps-asec-2023-techdoc
   tables:
   - id: household
-    label: Household records
+    label: Household file
+    description: >
+      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
+      coded "Noninterview household", a household weight of 0, and no family or person rows.
+      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
+      unweighted count or average over this file includes them unless you filter them out.
     sources:
     - cps-asec-2023-csv
     - cps-asec-2023-dictionary
@@ -453,13 +523,15 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2023.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar23.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2023.csv in the same download) are for person
+        records only; there are none for household records. Census's technical documentation
+        (cpsmar23.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: family
-    label: Family records
+    label: Family file
     sources:
     - cps-asec-2023-csv
     - cps-asec-2023-dictionary
@@ -475,13 +547,15 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2023.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar23.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2023.csv in the same download) are for person
+        records only; there are none for family records. Census's technical documentation
+        (cpsmar23.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: person
-    label: Person records
+    label: Person file
     sources:
     - cps-asec-2023-csv
     - cps-asec-2023-dictionary
@@ -505,6 +579,7 @@ releases:
       - PH_SEQ
       - PEPAR1
       table: person
+      description: the person's first parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -515,6 +590,7 @@ releases:
       - PH_SEQ
       - PEPAR2
       table: person
+      description: the person's second parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -524,11 +600,14 @@ releases:
     design:
       weights:
       - MARSUPWT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2023.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar23.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. For standard errors, Census
+        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2023.csv in the
+        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
+        include: the variance is 4/160 times the sum of the squared differences between each
+        replicate estimate and the full-sample estimate. Census also publishes generalized
+        variance parameters (cpsmar23.pdf, "Replicate Weighting" and "Generalized Variance
+        Parameters"). Weights have two implied decimals, which an extract divides out.
 - id: '2024'
   label: CPS ASEC 2024 public-use file (income in 2023)
   reference_period:
@@ -543,7 +622,12 @@ releases:
   - cps-asec-2024-techdoc
   tables:
   - id: household
-    label: Household records
+    label: Household file
+    description: >
+      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
+      coded "Noninterview household", a household weight of 0, and no family or person rows.
+      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
+      unweighted count or average over this file includes them unless you filter them out.
     sources:
     - cps-asec-2024-csv
     - cps-asec-2024-dictionary
@@ -552,13 +636,15 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2024.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar24.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2024.csv in the same download) are for person
+        records only; there are none for household records. Census's technical documentation
+        (cpsmar24.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: family
-    label: Family records
+    label: Family file
     sources:
     - cps-asec-2024-csv
     - cps-asec-2024-dictionary
@@ -574,13 +660,15 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2024.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar24.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2024.csv in the same download) are for person
+        records only; there are none for family records. Census's technical documentation
+        (cpsmar24.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: person
-    label: Person records
+    label: Person file
     sources:
     - cps-asec-2024-csv
     - cps-asec-2024-dictionary
@@ -604,6 +692,7 @@ releases:
       - PH_SEQ
       - PEPAR1
       table: person
+      description: the person's first parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -614,6 +703,7 @@ releases:
       - PH_SEQ
       - PEPAR2
       table: person
+      description: the person's second parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -623,11 +713,14 @@ releases:
     design:
       weights:
       - MARSUPWT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2024.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar24.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. For standard errors, Census
+        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2024.csv in the
+        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
+        include: the variance is 4/160 times the sum of the squared differences between each
+        replicate estimate and the full-sample estimate. Census also publishes generalized
+        variance parameters (cpsmar24.pdf, "Replicate Weighting" and "Generalized Variance
+        Parameters"). Weights have two implied decimals, which an extract divides out.
 - id: '2025'
   label: CPS ASEC 2025 public-use file (income in 2024)
   reference_period:
@@ -642,7 +735,12 @@ releases:
   - cps-asec-2025-techdoc
   tables:
   - id: household
-    label: Household records
+    label: Household file
+    description: >
+      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
+      coded "Noninterview household", a household weight of 0, and no family or person rows.
+      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
+      unweighted count or average over this file includes them unless you filter them out.
     sources:
     - cps-asec-2025-csv
     - cps-asec-2025-dictionary
@@ -651,13 +749,15 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2025.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar25.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2025.csv in the same download) are for person
+        records only; there are none for household records. Census's technical documentation
+        (cpsmar25.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: family
-    label: Family records
+    label: Family file
     sources:
     - cps-asec-2025-csv
     - cps-asec-2025-dictionary
@@ -673,13 +773,15 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2025.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar25.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. Census's replicate weights
+        (pwwgt1-pwwgt160, in asec_csv_repwgt_2025.csv in the same download) are for person
+        records only; there are none for family records. Census's technical documentation
+        (cpsmar25.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
+        errors for people and families. Weights have two implied decimals, which an extract
+        divides out.
   - id: person
-    label: Person records
+    label: Person file
     sources:
     - cps-asec-2025-csv
     - cps-asec-2025-dictionary
@@ -703,6 +805,7 @@ releases:
       - PH_SEQ
       - PEPAR1
       table: person
+      description: the person's first parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -713,6 +816,7 @@ releases:
       - PH_SEQ
       - PEPAR2
       table: person
+      description: the person's second parent
       target_columns:
       - PH_SEQ
       - A_LINENO
@@ -722,8 +826,11 @@ releases:
     design:
       weights:
       - MARSUPWT
-      note: 'The public-use file has no strata or PSU. For variance, Census releases 160 replicate weights
-        (pwwgt1-pwwgt160 in asec_csv_repwgt_2025.csv, in the same zip, matched to persons by h_seq and
-        PPPOS; not in this slice): var = 4/160 * sum of (replicate estimate - full-sample estimate)^2.
-        It also publishes generalized variance parameters (technical documentation cpsmar25.pdf, "Replicate
-        Weighting" and "Generalized Variance Parameters"). Weights have 2 implied decimals.'
+      note: >
+        The public-use file has no variance strata or clusters. For standard errors, Census
+        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2025.csv in the
+        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
+        include: the variance is 4/160 times the sum of the squared differences between each
+        replicate estimate and the full-sample estimate. Census also publishes generalized
+        variance parameters (cpsmar25.pdf, "Replicate Weighting" and "Generalized Variance
+        Parameters"). Weights have two implied decimals, which an extract divides out.

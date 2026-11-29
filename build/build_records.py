@@ -292,7 +292,7 @@ def link(a_rel, b_rel, table, name, a, b):
             changes.append(f"label {a['label']!r} -> {b['label']!r}")
         if sa["universe"] != sb["universe"]:
             changes.append(f"universe {a['universe']!r} -> {b['universe']!r}")
-        out["note"] = "; ".join(changes)
+        out["_changes"] = "; ".join(changes)     # for build/report.md; the site compares the records itself
     return out
 
 
@@ -340,9 +340,10 @@ def main():
                 a, b = entries.get((a_rel, table, name)), entries.get((b_rel, table, name))
                 if a and b:
                     lk = link(a_rel, b_rel, table, name, a, b)
+                    diff = lk.pop("_changes", None)
                     links.append(lk)
                     if lk["relations"] != ["same_item"]:
-                        changed.append(f"- `{table}/{name}` {a_rel} -> {b_rel}: {', '.join(lk['relations'])}; {lk['note']}")
+                        changed.append(f"- `{table}/{name}` {a_rel} -> {b_rel}: {', '.join(lk['relations'])}; {diff}")
     write_jsonl(META / "links.jsonl", links)
     write_jsonl(META / "derived" / "scale_signature.jsonl", scale_signatures(list(by_key.values())))
 

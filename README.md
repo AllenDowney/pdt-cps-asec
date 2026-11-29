@@ -19,9 +19,7 @@ Weights have two implied decimals (MARSUPWT 255212 is 2552.12). The household fi
 
 ## Terms of use
 
-The terms are at https://www.census.gov/about/policies.html. The public-use files are federal works. Allen Downey reviewed the terms on 2026-11-19: the data, documentation and metadata may ship, and the documentation may be processed by an LLM. Don't use the data to try to identify any person or household. The decision is in [`dataset.yaml`](dataset.yaml). Credit the source as Census asks:
-
-> Source: U.S. Census Bureau, Current Population Survey, Annual Social and Economic Supplement, public-use files. Conclusions drawn from these data are the user's own responsibility.
+The public-use files are federal works, and Census states no terms of use on the CPS ASEC download page. Its [citation guidance](https://www.census.gov/about/policies/citation.html) recommends citing the data. Its data API terms, which cover the API rather than downloaded files, bar using the data to identify any person or household. The terms, as reviewed on 2026-11-29, are in [`dataset.yaml`](dataset.yaml).
 
 ## How to get the data
 
@@ -35,7 +33,7 @@ The files are listed in [`sources.yaml`](sources.yaml), with where to get each a
 
 ## How to cite
 
-U.S. Census Bureau and U.S. Bureau of Labor Statistics, Current Population Survey, Annual Social and Economic Supplement (CPS ASEC), public-use file, <year>, <https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html>, accessed on <date>.
+U.S. Census Bureau and U.S. Bureau of Labor Statistics, Current Population Survey, Annual Social and Economic Supplement (CPS ASEC), public-use file, [ASEC year], https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html, accessed on [date].
 
 ## How to rebuild
 
