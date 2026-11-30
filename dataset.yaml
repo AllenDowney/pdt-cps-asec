@@ -18,10 +18,11 @@ description: 'The CPS ASEC is an annual supplement to the monthly Current Popula
   poverty, work experience, health insurance and living arrangements of the US civilian noninstitutional population.
   Income, poverty and work experience are for the calendar year before the ASEC year: the 2025 ASEC reports 2024
   income.'
-citation: 'Census''s citation guidance recommends citing the data but gives no citation for the ASEC files; for
-  example: U.S. Census Bureau and U.S. Bureau of Labor Statistics, Current Population Survey, Annual Social and
-  Economic Supplement (CPS ASEC), public-use file, [ASEC year], https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html,
-  accessed on [date].'
+citation: U.S. Census Bureau and U.S. Bureau of Labor Statistics, Current Population Survey, Annual Social and Economic
+  Supplement (CPS ASEC), public-use file, [ASEC year], https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html,
+  accessed on [date].
+citation_note: Census gives none for the ASEC files; its citation guidance recommends citing the data, and this
+  is one way to do that.
 terms:
   url: https://www.census.gov/about/policies.html
   summary: 'Census states no terms of use on the CPS ASEC download page. Its citation guidance (https://www.census.gov/about/policies/citation.html)
