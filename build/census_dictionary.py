@@ -94,8 +94,15 @@ def parse(pdf, cache_dir):
                 if rest:
                     entry["values"].append([None, rest])  # a value range described in words
                 continue
+            if field == "label" and entry["label"] and re.match(r"^(If |Note\b|NOTE\b)", line):
+                entry["notes"] = (entry.get("notes", "") + " " + line).strip()   # "If FTYPE = 3 then value comes from primary family"
+                field = "note"
+                continue
+            if field == "note":
+                entry["notes"] += " " + line
+                continue
             if field == "label":
-                entry["label"] = (entry["label"] + " " + line).strip()
+                entry["label"] = " ".join((entry["label"] + " " + line).split())   # layout spaces from the PDF
             elif field == "values" and (re.match(r"^[A-Za-z][^=]*\s=\s", line)
                                         or re.match(r"^(negative|positive|dollar)\b.*\bam(oun)?t\b", line, re.I)):
                 entry["values"].append([None, line])  # a value described in words: "negative amt = income (loss)"

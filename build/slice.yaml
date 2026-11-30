@@ -39,6 +39,7 @@ tables:
       FH_SEQ: identifier
       FFPOS: identifier
       FKIND: categorical
+      FTYPE: categorical   # added 2026-11-29: a related subfamily (3) takes its poverty threshold from the primary family
       FPERSONS: count
       FTOTVAL: continuous
       FPOVCUT: continuous
@@ -49,6 +50,7 @@ tables:
       PH_SEQ: identifier
       P_SEQ: identifier
       PF_SEQ: identifier
+      PPPOS: identifier    # added 2026-11-29: the replicate-weight file's person key, with h_seq
       A_LINENO: identifier
       MARSUPWT: weight
       A_AGE: continuous
@@ -65,6 +67,7 @@ tables:
       PTOTVAL: continuous
       PEARNVAL: continuous
       PERLIS: ordinal
+      FL_665: categorical  # added 2026-11-29: supplement interview status (2: the household's ASEC answers were imputed)
       # Allocation flags for the variables above (the dictionary's "Allocation flag for X";
       # the build sets flag_for from the label). The income totals have no flags of their own.
       AXAGE: categorical

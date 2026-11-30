@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.6",
- "inputs_sha256": "75e9d5574977e58c22c94a32fb4c5bc5198a7082a82f6cc703f966352d0e5f7c",
+ "inputs_sha256": "8c97d667b3e8f0774fca4f8ec2f23816ed5a57cdc9dbeaa024352457c42bc71f",
  "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "cps-asec",
  "files": [
@@ -40,6 +40,7 @@
   "variables/family/FPOVCUT.html",
   "variables/family/FSUP_WGT.html",
   "variables/family/FTOTVAL.html",
+  "variables/family/FTYPE.html",
   "variables/household/GESTFIPS.html",
   "variables/household/HSUP_WGT.html",
   "variables/household/HTOTVAL.html",
@@ -55,6 +56,7 @@
   "variables/person/A_LINENO.html",
   "variables/person/A_MARITL.html",
   "variables/person/A_SEX.html",
+  "variables/person/FL_665.html",
   "variables/person/HRSWK.html",
   "variables/person/I_HRSWK.html",
   "variables/person/MARSUPWT.html",
@@ -66,6 +68,7 @@
   "variables/person/PERLIS.html",
   "variables/person/PF_SEQ.html",
   "variables/person/PH_SEQ.html",
+  "variables/person/PPPOS.html",
   "variables/person/PRDTRACE.html",
   "variables/person/PTOTVAL.html",
   "variables/person/PXHSPNON.html",

@@ -1,36 +1,41 @@
 # The dataset, its terms and its releases (STANDARD.md §2.1, §8).
 # Schema: PublicDataToolkit/schema/dataset.schema.json. Edited by hand.
-standard_version: "0.1"
+# Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
+standard_version: '0.1'
 id: cps-asec
-kind: survey   # STANDARD.md §2.1: survey, administrative or portal
-title: "Current Population Survey, Annual Social and Economic Supplement (CPS ASEC)"
+kind: survey
+title: Current Population Survey, Annual Social and Economic Supplement (CPS ASEC)
 short_title: CPS ASEC
 publisher:
-  name: "U.S. Census Bureau (for the Bureau of Labor Statistics)"
+  name: U.S. Census Bureau (for the Bureau of Labor Statistics)
   short_name: Census
-  url: "https://www.census.gov/"
-url: "https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html"
-scope: "chosen for research on income, poverty and living arrangements, including identifiers for linking the files and survey weights"
-description: "The CPS ASEC is an annual supplement to the monthly Current Population Survey, conducted by the Census Bureau for the Bureau of Labor Statistics from February to April each year. It collects information on the income, poverty, work experience, health insurance and living arrangements of the US civilian noninstitutional population. Income, poverty and work experience are for the calendar year before the ASEC year: the 2025 ASEC reports 2024 income."
-citation: "U.S. Census Bureau and U.S. Bureau of Labor Statistics, Current Population Survey, Annual Social and Economic Supplement (CPS ASEC), public-use file, [ASEC year], https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html, accessed on [date]."
-# Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
-# Quote what the terms pages say in `summary`, then have a person set each field
-# to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
-# shipping anything that depends on it.
+  url: https://www.census.gov/
+url: https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html
+scope: chosen for research on income, poverty and living arrangements, including identifiers for linking the files
+  and survey weights
+description: 'The CPS ASEC is an annual supplement to the monthly Current Population Survey, conducted by the Census
+  Bureau for the Bureau of Labor Statistics from February to April each year. It collects information on the income,
+  poverty, work experience, health insurance and living arrangements of the US civilian noninstitutional population.
+  Income, poverty and work experience are for the calendar year before the ASEC year: the 2025 ASEC reports 2024
+  income.'
+citation: 'Census''s citation guidance recommends citing the data but gives no citation for the ASEC files; for
+  example: U.S. Census Bureau and U.S. Bureau of Labor Statistics, Current Population Survey, Annual Social and
+  Economic Supplement (CPS ASEC), public-use file, [ASEC year], https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html,
+  accessed on [date].'
 terms:
   url: https://www.census.gov/about/policies.html
-  summary: >
-    Census states no terms of use on the CPS ASEC download page. Its citation guidance
-    (https://www.census.gov/about/policies/citation.html) recommends citing the data and says
-    that conclusions drawn from them are the user's own responsibility. Its data API terms
-    (https://www.census.gov/data/developers/about/terms-of-service.html), which cover data
-    taken through the API rather than downloaded files, bar using the data, alone or with
-    other data, to identify any person or household.
-  basis: >
-    The public-use files and their documentation are works of the US government, which
-    copyright doesn't protect (17 U.S.C. 105), and the ASEC pages state no restriction on
-    use or redistribution, so the data, the documentation and pdt-cps-asec's records of
-    them may be shared, citing Census as the source.
+  summary: 'Census states no terms of use on the CPS ASEC download page. Its citation guidance (https://www.census.gov/about/policies/citation.html)
+    recommends citing the data and says that conclusions drawn from them are the user''s own responsibility. Its
+    data API terms (https://www.census.gov/data/developers/about/terms-of-service.html), which cover data taken
+    through the API rather than downloaded files, bar using the data, alone or with other data, to identify any
+    person or household.
+
+    '
+  basis: 'The public-use files and their documentation are works of the US government, which copyright doesn''t
+    protect (17 U.S.C. 105), and the ASEC pages state no restriction on use or redistribution, so the data, the
+    documentation and pdt-cps-asec''s records of them may be shared, citing Census as the source.
+
+    '
   data: ship
   documentation: ship
   metadata: ship
@@ -40,16 +45,16 @@ terms:
 dimensions:
   wave:
     label: ASEC year
-    note: Each release is one ASEC year. Income, poverty and work experience refer to the calendar year
-      before it (the 2024 ASEC asks about 2023).
+    note: Each release is one ASEC year. Income, poverty and work experience refer to the calendar year before it
+      (the 2024 ASEC asks about 2023).
 releases:
 - id: '2019'
   label: CPS ASEC 2019 public-use file (income in 2018)
   reference_period:
     from: '2018-01-01'
     to: '2018-12-31'
-    note: Income, poverty and work experience are for calendar 2018; demographics and living arrangements
-      are as of the 2019 interview (February-April).
+    note: Income, poverty and work experience are for calendar 2018; demographics and living arrangements are as
+      of the 2019 interview (February-April).
   status: current
   sources:
   - cps-asec-2019-csv
@@ -58,11 +63,12 @@ releases:
   tables:
   - id: household
     label: Household file
-    description: >
-      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
-      coded "Noninterview household", a household weight of 0, and no family or person rows.
-      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
-      unweighted count or average over this file includes them unless you filter them out.
+    description: 'One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER coded
+      "Noninterview household", a household weight of 0, and no family or person rows. Their other variables hold
+      values Census codes as answers, such as an HTOTVAL of 0, so an unweighted count or average over this file
+      includes them unless you filter them out.
+
+      '
     sources:
     - cps-asec-2019-csv
     - cps-asec-2019-dictionary
@@ -71,13 +77,13 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2019.csv in the same download) are for person
-        records only; there are none for household records. Census's technical documentation
-        (cpsmar19.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2019.csv in the same download) are for person records only; there are none for household
+        records. Census''s technical documentation (cpsmar19.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
   - id: family
     label: Family file
     sources:
@@ -95,13 +101,17 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2019.csv in the same download) are for person
-        records only; there are none for family records. Census's technical documentation
-        (cpsmar19.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2019.csv in the same download) are for person records only; there are none for family
+        records. Census''s technical documentation (cpsmar19.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
+    description: 'FTYPE says what kind of family a row is: 1 primary family, 2 nonfamily householder, 3 related
+      subfamily, 4 unrelated subfamily, 5 secondary individual. For a related subfamily (FTYPE 3), Census''s dictionary
+      says FPOVCUT "comes from primary family"; in the data it equals the primary family''s threshold for every
+      related subfamily, while FTOTVAL and FPERSONS are the subfamily''s own (checked in 2025, 2026-11-29).'
   - id: person
     label: Person file
     sources:
@@ -133,7 +143,23 @@ releases:
       - A_LINENO
       when:
         column: PEPAR1
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     - columns:
       - PH_SEQ
       - PEPAR2
@@ -144,25 +170,53 @@ releases:
       - A_LINENO
       when:
         column: PEPAR2
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     design:
       weights:
       - MARSUPWT
-      note: >
-        The public-use file has no variance strata or clusters. For standard errors, Census
-        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2019.csv in the
-        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
-        include: the variance is 4/160 times the sum of the squared differences between each
-        replicate estimate and the full-sample estimate. Census also publishes generalized
-        variance parameters (cpsmar19.pdf, "Replicate Weighting" and "Generalized Variance
-        Parameters"). Weights have two implied decimals, which an extract divides out.
+      note: 'The public-use file has no variance strata or clusters. For standard errors, Census publishes 160 replicate
+        weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2019.csv in the same download, matched to persons by H_SEQ
+        and PPPOS), which pdt-cps-asec doesn''t include: the variance is 4/160 times the sum of the squared differences
+        between each replicate estimate and the full-sample estimate. Census also publishes generalized variance
+        parameters (cpsmar19.pdf, "Replicate Weighting" and "Generalized Variance Parameters"). Weights have two
+        implied decimals, which an extract divides out. PPPOS is in this file (41 to 56); P_SEQ is PPPOS minus 40
+        (checked in every year), so a join of the replicate weights on P_SEQ matches nothing. The replicate file''s
+        pwwgt0 is MARSUPWT divided by 100: it stores weights without implied decimals.'
+    description: 'Census''s 2025 source and accuracy statement (cpsmar25.pdf, Appendix H, Table 1) counts, for 2019,
+      about 12,500 households interviewed for the basic CPS whose interview ended before the ASEC questions. They
+      are in this file as interviewed households: their people have FL_665 (supplement interview status) coded 2,
+      "Some supplement response but not enough for interview", and Census filled in their ASEC answers by imputation.
+      Allocation flags for supplement items mark this as code 9, "Full record imputation (FL_665 ≠ 1)" (I_HRSWK
+      here); the income totals have no flags, so FL_665 is the way to find these people. In this file 35,551 people
+      in 13,197 households have FL_665 = 2 (counted 2026-11-29). Armed Forces members are included when at least
+      one civilian adult lives in the household, and aren''t asked the monthly labor force questions (the technical
+      documentation''s overview). Income amounts: Census top-codes income components by rank proximity swapping
+      above set thresholds, and rounds the swapped amounts to two significant digits (the technical documentation,
+      "Data Disclosure Avoidance Techniques"). Its thresholds are for the components (earnings, wages, interest
+      and so on), not for the totals here (PTOTVAL, PEARNVAL).'
 - id: '2020'
   label: CPS ASEC 2020 public-use file (income in 2019)
   reference_period:
     from: '2019-01-01'
     to: '2019-12-31'
-    note: Income, poverty and work experience are for calendar 2019; demographics and living arrangements
-      are as of the 2020 interview (February-April).
+    note: Income, poverty and work experience are for calendar 2019; demographics and living arrangements are as
+      of the 2020 interview (February-April).
   status: current
   sources:
   - cps-asec-2020-csv
@@ -171,11 +225,12 @@ releases:
   tables:
   - id: household
     label: Household file
-    description: >
-      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
-      coded "Noninterview household", a household weight of 0, and no family or person rows.
-      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
-      unweighted count or average over this file includes them unless you filter them out.
+    description: 'One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER coded
+      "Noninterview household", a household weight of 0, and no family or person rows. Their other variables hold
+      values Census codes as answers, such as an HTOTVAL of 0, so an unweighted count or average over this file
+      includes them unless you filter them out.
+
+      '
     sources:
     - cps-asec-2020-csv
     - cps-asec-2020-dictionary
@@ -184,13 +239,13 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2020.csv in the same download) are for person
-        records only; there are none for household records. Census's technical documentation
-        (cpsmar20.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2020.csv in the same download) are for person records only; there are none for household
+        records. Census''s technical documentation (cpsmar20.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
   - id: family
     label: Family file
     sources:
@@ -208,13 +263,17 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2020.csv in the same download) are for person
-        records only; there are none for family records. Census's technical documentation
-        (cpsmar20.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2020.csv in the same download) are for person records only; there are none for family
+        records. Census''s technical documentation (cpsmar20.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
+    description: 'FTYPE says what kind of family a row is: 1 primary family, 2 nonfamily householder, 3 related
+      subfamily, 4 unrelated subfamily, 5 secondary individual. For a related subfamily (FTYPE 3), Census''s dictionary
+      says FPOVCUT "comes from primary family"; in the data it equals the primary family''s threshold for every
+      related subfamily, while FTOTVAL and FPERSONS are the subfamily''s own (checked in 2025, 2026-11-29).'
   - id: person
     label: Person file
     sources:
@@ -246,7 +305,23 @@ releases:
       - A_LINENO
       when:
         column: PEPAR1
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     - columns:
       - PH_SEQ
       - PEPAR2
@@ -257,25 +332,53 @@ releases:
       - A_LINENO
       when:
         column: PEPAR2
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     design:
       weights:
       - MARSUPWT
-      note: >
-        The public-use file has no variance strata or clusters. For standard errors, Census
-        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2020.csv in the
-        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
-        include: the variance is 4/160 times the sum of the squared differences between each
-        replicate estimate and the full-sample estimate. Census also publishes generalized
-        variance parameters (cpsmar20.pdf, "Replicate Weighting" and "Generalized Variance
-        Parameters"). Weights have two implied decimals, which an extract divides out.
+      note: 'The public-use file has no variance strata or clusters. For standard errors, Census publishes 160 replicate
+        weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2020.csv in the same download, matched to persons by H_SEQ
+        and PPPOS), which pdt-cps-asec doesn''t include: the variance is 4/160 times the sum of the squared differences
+        between each replicate estimate and the full-sample estimate. Census also publishes generalized variance
+        parameters (cpsmar20.pdf, "Replicate Weighting" and "Generalized Variance Parameters"). Weights have two
+        implied decimals, which an extract divides out. PPPOS is in this file (41 to 56); P_SEQ is PPPOS minus 40
+        (checked in every year), so a join of the replicate weights on P_SEQ matches nothing. The replicate file''s
+        pwwgt0 is MARSUPWT divided by 100: it stores weights without implied decimals.'
+    description: 'Census''s 2025 source and accuracy statement (cpsmar25.pdf, Appendix H, Table 1) counts, for 2020,
+      about 11,500 households interviewed for the basic CPS whose interview ended before the ASEC questions. They
+      are in this file as interviewed households: their people have FL_665 (supplement interview status) coded 2,
+      "Some supplement response but not enough for interview", and Census filled in their ASEC answers by imputation.
+      Allocation flags for supplement items mark this as code 9, "Full record imputation (FL_665 ≠ 1)" (I_HRSWK
+      here); the income totals have no flags, so FL_665 is the way to find these people. In this file 31,957 people
+      in 11,968 households have FL_665 = 2 (counted 2026-11-29). Armed Forces members are included when at least
+      one civilian adult lives in the household, and aren''t asked the monthly labor force questions (the technical
+      documentation''s overview). Income amounts: Census top-codes income components by rank proximity swapping
+      above set thresholds, and rounds the swapped amounts to two significant digits (the technical documentation,
+      "Data Disclosure Avoidance Techniques"). Its thresholds are for the components (earnings, wages, interest
+      and so on), not for the totals here (PTOTVAL, PEARNVAL).'
 - id: '2021'
   label: CPS ASEC 2021 public-use file (income in 2020)
   reference_period:
     from: '2020-01-01'
     to: '2020-12-31'
-    note: Income, poverty and work experience are for calendar 2020; demographics and living arrangements
-      are as of the 2021 interview (February-April).
+    note: Income, poverty and work experience are for calendar 2020; demographics and living arrangements are as
+      of the 2021 interview (February-April).
   status: current
   sources:
   - cps-asec-2021-csv
@@ -284,11 +387,12 @@ releases:
   tables:
   - id: household
     label: Household file
-    description: >
-      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
-      coded "Noninterview household", a household weight of 0, and no family or person rows.
-      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
-      unweighted count or average over this file includes them unless you filter them out.
+    description: 'One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER coded
+      "Noninterview household", a household weight of 0, and no family or person rows. Their other variables hold
+      values Census codes as answers, such as an HTOTVAL of 0, so an unweighted count or average over this file
+      includes them unless you filter them out.
+
+      '
     sources:
     - cps-asec-2021-csv
     - cps-asec-2021-dictionary
@@ -297,13 +401,13 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2021.csv in the same download) are for person
-        records only; there are none for household records. Census's technical documentation
-        (cpsmar21.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2021.csv in the same download) are for person records only; there are none for household
+        records. Census''s technical documentation (cpsmar21.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
   - id: family
     label: Family file
     sources:
@@ -321,13 +425,17 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2021.csv in the same download) are for person
-        records only; there are none for family records. Census's technical documentation
-        (cpsmar21.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2021.csv in the same download) are for person records only; there are none for family
+        records. Census''s technical documentation (cpsmar21.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
+    description: 'FTYPE says what kind of family a row is: 1 primary family, 2 nonfamily householder, 3 related
+      subfamily, 4 unrelated subfamily, 5 secondary individual. For a related subfamily (FTYPE 3), Census''s dictionary
+      says FPOVCUT "comes from primary family"; in the data it equals the primary family''s threshold for every
+      related subfamily, while FTOTVAL and FPERSONS are the subfamily''s own (checked in 2025, 2026-11-29).'
   - id: person
     label: Person file
     sources:
@@ -359,7 +467,23 @@ releases:
       - A_LINENO
       when:
         column: PEPAR1
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     - columns:
       - PH_SEQ
       - PEPAR2
@@ -370,25 +494,53 @@ releases:
       - A_LINENO
       when:
         column: PEPAR2
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     design:
       weights:
       - MARSUPWT
-      note: >
-        The public-use file has no variance strata or clusters. For standard errors, Census
-        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2021.csv in the
-        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
-        include: the variance is 4/160 times the sum of the squared differences between each
-        replicate estimate and the full-sample estimate. Census also publishes generalized
-        variance parameters (cpsmar21.pdf, "Replicate Weighting" and "Generalized Variance
-        Parameters"). Weights have two implied decimals, which an extract divides out.
+      note: 'The public-use file has no variance strata or clusters. For standard errors, Census publishes 160 replicate
+        weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2021.csv in the same download, matched to persons by H_SEQ
+        and PPPOS), which pdt-cps-asec doesn''t include: the variance is 4/160 times the sum of the squared differences
+        between each replicate estimate and the full-sample estimate. Census also publishes generalized variance
+        parameters (cpsmar21.pdf, "Replicate Weighting" and "Generalized Variance Parameters"). Weights have two
+        implied decimals, which an extract divides out. PPPOS is in this file (41 to 56); P_SEQ is PPPOS minus 40
+        (checked in every year), so a join of the replicate weights on P_SEQ matches nothing. The replicate file''s
+        pwwgt0 is MARSUPWT divided by 100: it stores weights without implied decimals.'
+    description: 'Census''s 2025 source and accuracy statement (cpsmar25.pdf, Appendix H, Table 1) counts, for 2021,
+      about 11,000 households interviewed for the basic CPS whose interview ended before the ASEC questions. They
+      are in this file as interviewed households: their people have FL_665 (supplement interview status) coded 2,
+      "Some supplement response but not enough for interview", and Census filled in their ASEC answers by imputation.
+      Allocation flags for supplement items mark this as code 9, "Full record imputation (FL_665 ≠ 1)" (I_HRSWK
+      here); the income totals have no flags, so FL_665 is the way to find these people. In this file 31,256 people
+      in 11,562 households have FL_665 = 2 (counted 2026-11-29). Armed Forces members are included when at least
+      one civilian adult lives in the household, and aren''t asked the monthly labor force questions (the technical
+      documentation''s overview). Income amounts: Census top-codes income components by rank proximity swapping
+      above set thresholds, and rounds the swapped amounts to two significant digits (the technical documentation,
+      "Data Disclosure Avoidance Techniques"). Its thresholds are for the components (earnings, wages, interest
+      and so on), not for the totals here (PTOTVAL, PEARNVAL).'
 - id: '2022'
   label: CPS ASEC 2022 public-use file (income in 2021)
   reference_period:
     from: '2021-01-01'
     to: '2021-12-31'
-    note: Income, poverty and work experience are for calendar 2021; demographics and living arrangements
-      are as of the 2022 interview (February-April).
+    note: Income, poverty and work experience are for calendar 2021; demographics and living arrangements are as
+      of the 2022 interview (February-April).
   status: current
   sources:
   - cps-asec-2022-csv
@@ -397,11 +549,12 @@ releases:
   tables:
   - id: household
     label: Household file
-    description: >
-      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
-      coded "Noninterview household", a household weight of 0, and no family or person rows.
-      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
-      unweighted count or average over this file includes them unless you filter them out.
+    description: 'One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER coded
+      "Noninterview household", a household weight of 0, and no family or person rows. Their other variables hold
+      values Census codes as answers, such as an HTOTVAL of 0, so an unweighted count or average over this file
+      includes them unless you filter them out.
+
+      '
     sources:
     - cps-asec-2022-csv
     - cps-asec-2022-dictionary
@@ -410,13 +563,13 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2022.csv in the same download) are for person
-        records only; there are none for household records. Census's technical documentation
-        (cpsmar22.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2022.csv in the same download) are for person records only; there are none for household
+        records. Census''s technical documentation (cpsmar22.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
   - id: family
     label: Family file
     sources:
@@ -434,13 +587,17 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2022.csv in the same download) are for person
-        records only; there are none for family records. Census's technical documentation
-        (cpsmar22.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2022.csv in the same download) are for person records only; there are none for family
+        records. Census''s technical documentation (cpsmar22.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
+    description: 'FTYPE says what kind of family a row is: 1 primary family, 2 nonfamily householder, 3 related
+      subfamily, 4 unrelated subfamily, 5 secondary individual. For a related subfamily (FTYPE 3), Census''s dictionary
+      says FPOVCUT "comes from primary family"; in the data it equals the primary family''s threshold for every
+      related subfamily, while FTOTVAL and FPERSONS are the subfamily''s own (checked in 2025, 2026-11-29).'
   - id: person
     label: Person file
     sources:
@@ -472,7 +629,23 @@ releases:
       - A_LINENO
       when:
         column: PEPAR1
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     - columns:
       - PH_SEQ
       - PEPAR2
@@ -483,25 +656,53 @@ releases:
       - A_LINENO
       when:
         column: PEPAR2
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     design:
       weights:
       - MARSUPWT
-      note: >
-        The public-use file has no variance strata or clusters. For standard errors, Census
-        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2022.csv in the
-        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
-        include: the variance is 4/160 times the sum of the squared differences between each
-        replicate estimate and the full-sample estimate. Census also publishes generalized
-        variance parameters (cpsmar22.pdf, "Replicate Weighting" and "Generalized Variance
-        Parameters"). Weights have two implied decimals, which an extract divides out.
+      note: 'The public-use file has no variance strata or clusters. For standard errors, Census publishes 160 replicate
+        weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2022.csv in the same download, matched to persons by H_SEQ
+        and PPPOS), which pdt-cps-asec doesn''t include: the variance is 4/160 times the sum of the squared differences
+        between each replicate estimate and the full-sample estimate. Census also publishes generalized variance
+        parameters (cpsmar22.pdf, "Replicate Weighting" and "Generalized Variance Parameters"). Weights have two
+        implied decimals, which an extract divides out. PPPOS is in this file (41 to 56); P_SEQ is PPPOS minus 40
+        (checked in every year), so a join of the replicate weights on P_SEQ matches nothing. The replicate file''s
+        pwwgt0 is MARSUPWT divided by 100: it stores weights without implied decimals.'
+    description: 'Census''s 2025 source and accuracy statement (cpsmar25.pdf, Appendix H, Table 1) counts, for 2022,
+      about 10,500 households interviewed for the basic CPS whose interview ended before the ASEC questions. They
+      are in this file as interviewed households: their people have FL_665 (supplement interview status) coded 2,
+      "Some supplement response but not enough for interview", and Census filled in their ASEC answers by imputation.
+      Allocation flags for supplement items mark this as code 9, "Full record imputation (FL_665 ≠ 1)" (I_HRSWK
+      here); the income totals have no flags, so FL_665 is the way to find these people. In this file 29,883 people
+      in 11,134 households have FL_665 = 2 (counted 2026-11-29). Armed Forces members are included when at least
+      one civilian adult lives in the household, and aren''t asked the monthly labor force questions (the technical
+      documentation''s overview). Income amounts: Census top-codes income components by rank proximity swapping
+      above set thresholds, and rounds the swapped amounts to two significant digits (the technical documentation,
+      "Data Disclosure Avoidance Techniques"). Its thresholds are for the components (earnings, wages, interest
+      and so on), not for the totals here (PTOTVAL, PEARNVAL).'
 - id: '2023'
   label: CPS ASEC 2023 public-use file (income in 2022)
   reference_period:
     from: '2022-01-01'
     to: '2022-12-31'
-    note: Income, poverty and work experience are for calendar 2022; demographics and living arrangements
-      are as of the 2023 interview (February-April).
+    note: Income, poverty and work experience are for calendar 2022; demographics and living arrangements are as
+      of the 2023 interview (February-April).
   status: current
   sources:
   - cps-asec-2023-csv
@@ -510,11 +711,12 @@ releases:
   tables:
   - id: household
     label: Household file
-    description: >
-      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
-      coded "Noninterview household", a household weight of 0, and no family or person rows.
-      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
-      unweighted count or average over this file includes them unless you filter them out.
+    description: 'One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER coded
+      "Noninterview household", a household weight of 0, and no family or person rows. Their other variables hold
+      values Census codes as answers, such as an HTOTVAL of 0, so an unweighted count or average over this file
+      includes them unless you filter them out.
+
+      '
     sources:
     - cps-asec-2023-csv
     - cps-asec-2023-dictionary
@@ -523,13 +725,13 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2023.csv in the same download) are for person
-        records only; there are none for household records. Census's technical documentation
-        (cpsmar23.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2023.csv in the same download) are for person records only; there are none for household
+        records. Census''s technical documentation (cpsmar23.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
   - id: family
     label: Family file
     sources:
@@ -547,13 +749,17 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2023.csv in the same download) are for person
-        records only; there are none for family records. Census's technical documentation
-        (cpsmar23.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2023.csv in the same download) are for person records only; there are none for family
+        records. Census''s technical documentation (cpsmar23.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
+    description: 'FTYPE says what kind of family a row is: 1 primary family, 2 nonfamily householder, 3 related
+      subfamily, 4 unrelated subfamily, 5 secondary individual. For a related subfamily (FTYPE 3), Census''s dictionary
+      says FPOVCUT "comes from primary family"; in the data it equals the primary family''s threshold for every
+      related subfamily, while FTOTVAL and FPERSONS are the subfamily''s own (checked in 2025, 2026-11-29).'
   - id: person
     label: Person file
     sources:
@@ -585,7 +791,23 @@ releases:
       - A_LINENO
       when:
         column: PEPAR1
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     - columns:
       - PH_SEQ
       - PEPAR2
@@ -596,25 +818,56 @@ releases:
       - A_LINENO
       when:
         column: PEPAR2
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     design:
       weights:
       - MARSUPWT
-      note: >
-        The public-use file has no variance strata or clusters. For standard errors, Census
-        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2023.csv in the
-        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
-        include: the variance is 4/160 times the sum of the squared differences between each
-        replicate estimate and the full-sample estimate. Census also publishes generalized
-        variance parameters (cpsmar23.pdf, "Replicate Weighting" and "Generalized Variance
-        Parameters"). Weights have two implied decimals, which an extract divides out.
+      note: 'The public-use file has no variance strata or clusters. For standard errors, Census publishes 160 replicate
+        weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2023.csv in the same download, matched to persons by H_SEQ
+        and PPPOS), which pdt-cps-asec doesn''t include: the variance is 4/160 times the sum of the squared differences
+        between each replicate estimate and the full-sample estimate. Census also publishes generalized variance
+        parameters (cpsmar23.pdf, "Replicate Weighting" and "Generalized Variance Parameters"). Weights have two
+        implied decimals, which an extract divides out. PPPOS is in this file (41 to 56); P_SEQ is PPPOS minus 40
+        (checked in every year), so a join of the replicate weights on P_SEQ matches nothing. The replicate file''s
+        pwwgt0 is MARSUPWT divided by 100: it stores weights without implied decimals.'
+    description: 'Census''s 2025 source and accuracy statement (cpsmar25.pdf, Appendix H, Table 1) counts, for 2023,
+      about 9,900 households interviewed for the basic CPS whose interview ended before the ASEC questions. They
+      are in this file as interviewed households: their people have FL_665 (supplement interview status) coded 2,
+      "Some supplement response but not enough for interview", and Census filled in their ASEC answers by imputation.
+      Allocation flags for supplement items mark this as code 9, "Full record imputation (FL_665 ≠ 1)" (I_HRSWK
+      here); the income totals have no flags, so FL_665 is the way to find these people. In this file 27,645 people
+      in 10,456 households have FL_665 = 2 (counted 2026-11-29). Armed Forces members are included when at least
+      one civilian adult lives in the household, and aren''t asked the monthly labor force questions (the technical
+      documentation''s overview). Income amounts: Census top-codes income components by rank proximity swapping
+      above set thresholds, and rounds the swapped amounts to two significant digits (the technical documentation,
+      "Data Disclosure Avoidance Techniques"). Its thresholds are for the components (earnings, wages, interest
+      and so on), not for the totals here (PTOTVAL, PEARNVAL). From May 2023 Census added disclosure techniques
+      to the CPS public-use files, in full from April 2024: synthesized substate geography, and rounding and a new
+      top code for hourly and weekly earnings (the technical documentation, "Improved Data Disclosure Avoidance
+      Techniques"). None of the variables here is among those it lists.'
 - id: '2024'
   label: CPS ASEC 2024 public-use file (income in 2023)
   reference_period:
     from: '2023-01-01'
     to: '2023-12-31'
-    note: Income, poverty and work experience are for calendar 2023; demographics and living arrangements
-      are as of the 2024 interview (February-April).
+    note: Income, poverty and work experience are for calendar 2023; demographics and living arrangements are as
+      of the 2024 interview (February-April).
   status: current
   sources:
   - cps-asec-2024-csv
@@ -623,11 +876,12 @@ releases:
   tables:
   - id: household
     label: Household file
-    description: >
-      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
-      coded "Noninterview household", a household weight of 0, and no family or person rows.
-      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
-      unweighted count or average over this file includes them unless you filter them out.
+    description: 'One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER coded
+      "Noninterview household", a household weight of 0, and no family or person rows. Their other variables hold
+      values Census codes as answers, such as an HTOTVAL of 0, so an unweighted count or average over this file
+      includes them unless you filter them out.
+
+      '
     sources:
     - cps-asec-2024-csv
     - cps-asec-2024-dictionary
@@ -636,13 +890,13 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2024.csv in the same download) are for person
-        records only; there are none for household records. Census's technical documentation
-        (cpsmar24.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2024.csv in the same download) are for person records only; there are none for household
+        records. Census''s technical documentation (cpsmar24.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
   - id: family
     label: Family file
     sources:
@@ -660,13 +914,17 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2024.csv in the same download) are for person
-        records only; there are none for family records. Census's technical documentation
-        (cpsmar24.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2024.csv in the same download) are for person records only; there are none for family
+        records. Census''s technical documentation (cpsmar24.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
+    description: 'FTYPE says what kind of family a row is: 1 primary family, 2 nonfamily householder, 3 related
+      subfamily, 4 unrelated subfamily, 5 secondary individual. For a related subfamily (FTYPE 3), Census''s dictionary
+      says FPOVCUT "comes from primary family"; in the data it equals the primary family''s threshold for every
+      related subfamily, while FTOTVAL and FPERSONS are the subfamily''s own (checked in 2025, 2026-11-29).'
   - id: person
     label: Person file
     sources:
@@ -698,7 +956,23 @@ releases:
       - A_LINENO
       when:
         column: PEPAR1
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     - columns:
       - PH_SEQ
       - PEPAR2
@@ -709,25 +983,56 @@ releases:
       - A_LINENO
       when:
         column: PEPAR2
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     design:
       weights:
       - MARSUPWT
-      note: >
-        The public-use file has no variance strata or clusters. For standard errors, Census
-        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2024.csv in the
-        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
-        include: the variance is 4/160 times the sum of the squared differences between each
-        replicate estimate and the full-sample estimate. Census also publishes generalized
-        variance parameters (cpsmar24.pdf, "Replicate Weighting" and "Generalized Variance
-        Parameters"). Weights have two implied decimals, which an extract divides out.
+      note: 'The public-use file has no variance strata or clusters. For standard errors, Census publishes 160 replicate
+        weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2024.csv in the same download, matched to persons by H_SEQ
+        and PPPOS), which pdt-cps-asec doesn''t include: the variance is 4/160 times the sum of the squared differences
+        between each replicate estimate and the full-sample estimate. Census also publishes generalized variance
+        parameters (cpsmar24.pdf, "Replicate Weighting" and "Generalized Variance Parameters"). Weights have two
+        implied decimals, which an extract divides out. PPPOS is in this file (41 to 56); P_SEQ is PPPOS minus 40
+        (checked in every year), so a join of the replicate weights on P_SEQ matches nothing. The replicate file''s
+        pwwgt0 is MARSUPWT divided by 100: it stores weights without implied decimals.'
+    description: 'Census''s 2025 source and accuracy statement (cpsmar25.pdf, Appendix H, Table 1) counts, for 2024,
+      about 9,200 households interviewed for the basic CPS whose interview ended before the ASEC questions. They
+      are in this file as interviewed households: their people have FL_665 (supplement interview status) coded 2,
+      "Some supplement response but not enough for interview", and Census filled in their ASEC answers by imputation.
+      Allocation flags for supplement items mark this as code 9, "Full record imputation (FL_665 ≠ 1)" (I_HRSWK
+      here); the income totals have no flags, so FL_665 is the way to find these people. In this file 26,040 people
+      in 9,765 households have FL_665 = 2 (counted 2026-11-29). Armed Forces members are included when at least
+      one civilian adult lives in the household, and aren''t asked the monthly labor force questions (the technical
+      documentation''s overview). Income amounts: Census top-codes income components by rank proximity swapping
+      above set thresholds, and rounds the swapped amounts to two significant digits (the technical documentation,
+      "Data Disclosure Avoidance Techniques"). Its thresholds are for the components (earnings, wages, interest
+      and so on), not for the totals here (PTOTVAL, PEARNVAL). From May 2023 Census added disclosure techniques
+      to the CPS public-use files, in full from April 2024: synthesized substate geography, and rounding and a new
+      top code for hourly and weekly earnings (the technical documentation, "Improved Data Disclosure Avoidance
+      Techniques"). None of the variables here is among those it lists.'
 - id: '2025'
   label: CPS ASEC 2025 public-use file (income in 2024)
   reference_period:
     from: '2024-01-01'
     to: '2024-12-31'
-    note: Income, poverty and work experience are for calendar 2024; demographics and living arrangements
-      are as of the 2025 interview (February-April).
+    note: Income, poverty and work experience are for calendar 2024; demographics and living arrangements are as
+      of the 2025 interview (February-April).
   status: current
   sources:
   - cps-asec-2025-csv
@@ -736,11 +1041,12 @@ releases:
   tables:
   - id: household
     label: Household file
-    description: >
-      One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER
-      coded "Noninterview household", a household weight of 0, and no family or person rows.
-      Their other variables hold values Census codes as answers, such as an HTOTVAL of 0, so an
-      unweighted count or average over this file includes them unless you filter them out.
+    description: 'One row per sample household, interviewed or not. Noninterviewed households have H_NUMPER coded
+      "Noninterview household", a household weight of 0, and no family or person rows. Their other variables hold
+      values Census codes as answers, such as an HTOTVAL of 0, so an unweighted count or average over this file
+      includes them unless you filter them out.
+
+      '
     sources:
     - cps-asec-2025-csv
     - cps-asec-2025-dictionary
@@ -749,13 +1055,13 @@ releases:
     design:
       weights:
       - HSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2025.csv in the same download) are for person
-        records only; there are none for household records. Census's technical documentation
-        (cpsmar25.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2025.csv in the same download) are for person records only; there are none for household
+        records. Census''s technical documentation (cpsmar25.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
   - id: family
     label: Family file
     sources:
@@ -773,13 +1079,17 @@ releases:
     design:
       weights:
       - FSUP_WGT
-      note: >
-        The public-use file has no variance strata or clusters. Census's replicate weights
-        (pwwgt1-pwwgt160, in asec_csv_repwgt_2025.csv in the same download) are for person
-        records only; there are none for family records. Census's technical documentation
-        (cpsmar25.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
-        divides out.
+      note: 'The public-use file has no variance strata or clusters. Census''s replicate weights (pwwgt1-pwwgt160,
+        in asec_csv_repwgt_2025.csv in the same download) are for person records only; there are none for family
+        records. Census''s technical documentation (cpsmar25.pdf, "Generalized Variance Parameters") gives parameters
+        for estimating standard errors of estimates for people, and for families, households or unrelated individuals.
+        Weights have two implied decimals, which an extract divides out.
+
+        '
+    description: 'FTYPE says what kind of family a row is: 1 primary family, 2 nonfamily householder, 3 related
+      subfamily, 4 unrelated subfamily, 5 secondary individual. For a related subfamily (FTYPE 3), Census''s dictionary
+      says FPOVCUT "comes from primary family"; in the data it equals the primary family''s threshold for every
+      related subfamily, while FTOTVAL and FPERSONS are the subfamily''s own (checked in 2025, 2026-11-29).'
   - id: person
     label: Person file
     sources:
@@ -811,7 +1121,23 @@ releases:
       - A_LINENO
       when:
         column: PEPAR1
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     - columns:
       - PH_SEQ
       - PEPAR2
@@ -822,15 +1148,46 @@ releases:
       - A_LINENO
       when:
         column: PEPAR2
-        in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        in:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
     design:
       weights:
       - MARSUPWT
-      note: >
-        The public-use file has no variance strata or clusters. For standard errors, Census
-        publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2025.csv in the
-        same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't
-        include: the variance is 4/160 times the sum of the squared differences between each
-        replicate estimate and the full-sample estimate. Census also publishes generalized
-        variance parameters (cpsmar25.pdf, "Replicate Weighting" and "Generalized Variance
-        Parameters"). Weights have two implied decimals, which an extract divides out.
+      note: 'The public-use file has no variance strata or clusters. For standard errors, Census publishes 160 replicate
+        weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2025.csv in the same download, matched to persons by H_SEQ
+        and PPPOS), which pdt-cps-asec doesn''t include: the variance is 4/160 times the sum of the squared differences
+        between each replicate estimate and the full-sample estimate. Census also publishes generalized variance
+        parameters (cpsmar25.pdf, "Replicate Weighting" and "Generalized Variance Parameters"). Weights have two
+        implied decimals, which an extract divides out. PPPOS is in this file (41 to 56); P_SEQ is PPPOS minus 40
+        (checked in every year), so a join of the replicate weights on P_SEQ matches nothing. The replicate file''s
+        pwwgt0 is MARSUPWT divided by 100: it stores weights without implied decimals.'
+    description: 'Census''s 2025 source and accuracy statement (cpsmar25.pdf, Appendix H, Table 1) counts, for 2025,
+      about 8,700 households interviewed for the basic CPS whose interview ended before the ASEC questions. They
+      are in this file as interviewed households: their people have FL_665 (supplement interview status) coded 2,
+      "Some supplement response but not enough for interview", and Census filled in their ASEC answers by imputation.
+      Allocation flags for supplement items mark this as code 9, "Full record imputation (FL_665 ≠ 1)" (I_HRSWK
+      here); the income totals have no flags, so FL_665 is the way to find these people. In this file 24,383 people
+      in 9,210 households have FL_665 = 2 (counted 2026-11-29). Armed Forces members are included when at least
+      one civilian adult lives in the household, and aren''t asked the monthly labor force questions (the technical
+      documentation''s overview). Income amounts: Census top-codes income components by rank proximity swapping
+      above set thresholds, and rounds the swapped amounts to two significant digits (the technical documentation,
+      "Data Disclosure Avoidance Techniques"). Its thresholds are for the components (earnings, wages, interest
+      and so on), not for the totals here (PTOTVAL, PEARNVAL). From May 2023 Census added disclosure techniques
+      to the CPS public-use files, in full from April 2024: synthesized substate geography, and rounding and a new
+      top code for hourly and weekly earnings (the technical documentation, "Improved Data Disclosure Avoidance
+      Techniques"). None of the variables here is among those it lists.'

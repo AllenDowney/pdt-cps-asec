@@ -149,6 +149,10 @@ def dictionary_values(name, entry, source):
         bounds = RANGE.match(entry["range"].replace(" ", ""))
         missing_codes = {v["code"] for v in values if v["kind"] == "missing"}
         singles = [v["code"] for v in values if v["kind"] == "valid" and isinstance(v["code"], (int, float))]
+        if len(minmax) == 2:
+            # "1 = Min Value ... 16 = Max Value" gives the range; another labeled code (PEPAR1's
+            # -1 "No Parent 1 present") sits outside it, as a labeled value.
+            singles = [c for c in singles if minmax["min value"] <= c <= minmax["max value"]]
         lows = [r[0] for r in ranges] + singles
         highs = [r[1] for r in ranges] + singles
         if described and bounds:  # "negative amt = income (loss)": the entry's range gives the ends
@@ -210,6 +214,8 @@ def build_variable(name, table, release, entry, col, measure, spec, table_entrie
         plain = universe_plain(entry["universe"], table_entries, table)
         if plain:
             record["universe_plain"] = plain
+    if entry.get("notes"):
+        notes = [entry["notes"]] + notes   # the dictionary's note under the label
     if notes:
         record["notes"] = "\n".join(notes)
     if values:

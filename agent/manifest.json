@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.6",
- "inputs_sha256": "75e9d5574977e58c22c94a32fb4c5bc5198a7082a82f6cc703f966352d0e5f7c",
+ "inputs_sha256": "8c97d667b3e8f0774fca4f8ec2f23816ed5a57cdc9dbeaa024352457c42bc71f",
  "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "cps-asec",
  "max_tokens": 20000,
@@ -54,22 +54,22 @@
    "releases": [
     "2019"
    ],
-   "n_in_scope": 7,
+   "n_in_scope": 8,
    "rule_versions": {},
    "notes": [],
-   "count": 7,
+   "count": 8,
    "files": [
     {
      "path": "shards/table/2019-family.jsonl",
      "form": "jsonl",
-     "variables": 7,
-     "tokens": 1600
+     "variables": 8,
+     "tokens": 1825
     },
     {
      "path": "shards/table/2019-family.txt",
      "form": "txt",
-     "variables": 7,
-     "tokens": 294
+     "variables": 8,
+     "tokens": 308
     }
    ]
   },
@@ -88,22 +88,22 @@
    "releases": [
     "2019"
    ],
-   "n_in_scope": 28,
+   "n_in_scope": 30,
    "rule_versions": {},
    "notes": [],
-   "count": 28,
+   "count": 30,
    "files": [
     {
      "path": "shards/table/2019-person.jsonl",
      "form": "jsonl",
-     "variables": 28,
-     "tokens": 8683
+     "variables": 30,
+     "tokens": 9120
     },
     {
      "path": "shards/table/2019-person.txt",
      "form": "txt",
-     "variables": 28,
-     "tokens": 624
+     "variables": 30,
+     "tokens": 671
     }
    ]
   },
@@ -156,22 +156,22 @@
    "releases": [
     "2020"
    ],
-   "n_in_scope": 7,
+   "n_in_scope": 8,
    "rule_versions": {},
    "notes": [],
-   "count": 7,
+   "count": 8,
    "files": [
     {
      "path": "shards/table/2020-family.jsonl",
      "form": "jsonl",
-     "variables": 7,
-     "tokens": 1610
+     "variables": 8,
+     "tokens": 1836
     },
     {
      "path": "shards/table/2020-family.txt",
      "form": "txt",
-     "variables": 7,
-     "tokens": 295
+     "variables": 8,
+     "tokens": 308
     }
    ]
   },
@@ -190,22 +190,22 @@
    "releases": [
     "2020"
    ],
-   "n_in_scope": 28,
+   "n_in_scope": 30,
    "rule_versions": {},
    "notes": [],
-   "count": 28,
+   "count": 30,
    "files": [
     {
      "path": "shards/table/2020-person.jsonl",
      "form": "jsonl",
-     "variables": 28,
-     "tokens": 8732
+     "variables": 30,
+     "tokens": 9169
     },
     {
      "path": "shards/table/2020-person.txt",
      "form": "txt",
-     "variables": 28,
-     "tokens": 624
+     "variables": 30,
+     "tokens": 671
     }
    ]
   },
@@ -258,22 +258,22 @@
    "releases": [
     "2021"
    ],
-   "n_in_scope": 7,
+   "n_in_scope": 8,
    "rule_versions": {},
    "notes": [],
-   "count": 7,
+   "count": 8,
    "files": [
     {
      "path": "shards/table/2021-family.jsonl",
      "form": "jsonl",
-     "variables": 7,
-     "tokens": 1610
+     "variables": 8,
+     "tokens": 1836
     },
     {
      "path": "shards/table/2021-family.txt",
      "form": "txt",
-     "variables": 7,
-     "tokens": 295
+     "variables": 8,
+     "tokens": 308
     }
    ]
   },
@@ -292,22 +292,22 @@
    "releases": [
     "2021"
    ],
-   "n_in_scope": 28,
+   "n_in_scope": 30,
    "rule_versions": {},
    "notes": [],
-   "count": 28,
+   "count": 30,
    "files": [
     {
      "path": "shards/table/2021-person.jsonl",
      "form": "jsonl",
-     "variables": 28,
-     "tokens": 8732
+     "variables": 30,
+     "tokens": 9169
     },
     {
      "path": "shards/table/2021-person.txt",
      "form": "txt",
-     "variables": 28,
-     "tokens": 624
+     "variables": 30,
+     "tokens": 671
     }
    ]
   },
@@ -360,22 +360,22 @@
    "releases": [
     "2022"
    ],
-   "n_in_scope": 7,
+   "n_in_scope": 8,
    "rule_versions": {},
    "notes": [],
-   "count": 7,
+   "count": 8,
    "files": [
     {
      "path": "shards/table/2022-family.jsonl",
      "form": "jsonl",
-     "variables": 7,
-     "tokens": 1610
+     "variables": 8,
+     "tokens": 1836
     },
     {
      "path": "shards/table/2022-family.txt",
      "form": "txt",
-     "variables": 7,
-     "tokens": 295
+     "variables": 8,
+     "tokens": 308
     }
    ]
   },
@@ -394,22 +394,22 @@
    "releases": [
     "2022"
    ],
-   "n_in_scope": 28,
+   "n_in_scope": 30,
    "rule_versions": {},
    "notes": [],
-   "count": 28,
+   "count": 30,
    "files": [
     {
      "path": "shards/table/2022-person.jsonl",
      "form": "jsonl",
-     "variables": 28,
-     "tokens": 8732
+     "variables": 30,
+     "tokens": 9169
     },
     {
      "path": "shards/table/2022-person.txt",
      "form": "txt",
-     "variables": 28,
-     "tokens": 624
+     "variables": 30,
+     "tokens": 671
     }
    ]
   },
@@ -462,22 +462,22 @@
    "releases": [
     "2023"
    ],
-   "n_in_scope": 7,
+   "n_in_scope": 8,
    "rule_versions": {},
    "notes": [],
-   "count": 7,
+   "count": 8,
    "files": [
     {
      "path": "shards/table/2023-family.jsonl",
      "form": "jsonl",
-     "variables": 7,
-     "tokens": 1610
+     "variables": 8,
+     "tokens": 1836
     },
     {
      "path": "shards/table/2023-family.txt",
      "form": "txt",
-     "variables": 7,
-     "tokens": 295
+     "variables": 8,
+     "tokens": 308
     }
    ]
   },
@@ -496,22 +496,22 @@
    "releases": [
     "2023"
    ],
-   "n_in_scope": 28,
+   "n_in_scope": 30,
    "rule_versions": {},
    "notes": [],
-   "count": 28,
+   "count": 30,
    "files": [
     {
      "path": "shards/table/2023-person.jsonl",
      "form": "jsonl",
-     "variables": 28,
-     "tokens": 8732
+     "variables": 30,
+     "tokens": 9169
     },
     {
      "path": "shards/table/2023-person.txt",
      "form": "txt",
-     "variables": 28,
-     "tokens": 624
+     "variables": 30,
+     "tokens": 671
     }
    ]
   },
@@ -564,22 +564,22 @@
    "releases": [
     "2024"
    ],
-   "n_in_scope": 7,
+   "n_in_scope": 8,
    "rule_versions": {},
    "notes": [],
-   "count": 7,
+   "count": 8,
    "files": [
     {
      "path": "shards/table/2024-family.jsonl",
      "form": "jsonl",
-     "variables": 7,
-     "tokens": 1610
+     "variables": 8,
+     "tokens": 1836
     },
     {
      "path": "shards/table/2024-family.txt",
      "form": "txt",
-     "variables": 7,
-     "tokens": 295
+     "variables": 8,
+     "tokens": 308
     }
    ]
   },
@@ -598,22 +598,22 @@
    "releases": [
     "2024"
    ],
-   "n_in_scope": 28,
+   "n_in_scope": 30,
    "rule_versions": {},
    "notes": [],
-   "count": 28,
+   "count": 30,
    "files": [
     {
      "path": "shards/table/2024-person.jsonl",
      "form": "jsonl",
-     "variables": 28,
-     "tokens": 8732
+     "variables": 30,
+     "tokens": 9169
     },
     {
      "path": "shards/table/2024-person.txt",
      "form": "txt",
-     "variables": 28,
-     "tokens": 624
+     "variables": 30,
+     "tokens": 671
     }
    ]
   },
@@ -666,22 +666,22 @@
    "releases": [
     "2025"
    ],
-   "n_in_scope": 7,
+   "n_in_scope": 8,
    "rule_versions": {},
    "notes": [],
-   "count": 7,
+   "count": 8,
    "files": [
     {
      "path": "shards/table/2025-family.jsonl",
      "form": "jsonl",
-     "variables": 7,
-     "tokens": 1609
+     "variables": 8,
+     "tokens": 1834
     },
     {
      "path": "shards/table/2025-family.txt",
      "form": "txt",
-     "variables": 7,
-     "tokens": 295
+     "variables": 8,
+     "tokens": 308
     }
    ]
   },
@@ -700,22 +700,22 @@
    "releases": [
     "2025"
    ],
-   "n_in_scope": 28,
+   "n_in_scope": 30,
    "rule_versions": {},
    "notes": [],
-   "count": 28,
+   "count": 30,
    "files": [
     {
      "path": "shards/table/2025-person.jsonl",
      "form": "jsonl",
-     "variables": 28,
-     "tokens": 8732
+     "variables": 30,
+     "tokens": 9169
     },
     {
      "path": "shards/table/2025-person.txt",
      "form": "txt",
-     "variables": 28,
-     "tokens": 624
+     "variables": 30,
+     "tokens": 671
     }
    ]
   },
@@ -756,7 +756,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 287,
+   "n_in_scope": 308,
    "rule_versions": {
     "scale_signature_from_valid_labels": "0.2"
    },
@@ -782,8 +782,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 44,
-   "tokens": 1130
+   "variables": 47,
+   "tokens": 1203
   }
  ]
 }
