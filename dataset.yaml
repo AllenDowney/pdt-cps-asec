@@ -11,7 +11,7 @@ publisher:
   url: "https://www.census.gov/"
 url: "https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html"
 scope: "chosen for research on income, poverty and living arrangements, including identifiers for linking the files and survey weights"
-description: "The CPS ASEC is an annual supplement to the monthly Current Population Survey, conducted by the Census Bureau for the Bureau of Labor Statistics from February to April each year: income, poverty, work experience, health insurance and living arrangements of the US civilian noninstitutional population. Income, poverty and work experience are for the calendar year before the ASEC year: the 2025 ASEC reports 2024 income."
+description: "The CPS ASEC is an annual supplement to the monthly Current Population Survey, conducted by the Census Bureau for the Bureau of Labor Statistics from February to April each year. It collects information on the income, poverty, work experience, health insurance and living arrangements of the US civilian noninstitutional population. Income, poverty and work experience are for the calendar year before the ASEC year: the 2025 ASEC reports 2024 income."
 citation: "U.S. Census Bureau and U.S. Bureau of Labor Statistics, Current Population Survey, Annual Social and Economic Supplement (CPS ASEC), public-use file, [ASEC year], https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html, accessed on [date]."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
@@ -76,7 +76,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2019.csv in the same download) are for person
         records only; there are none for household records. Census's technical documentation
         (cpsmar19.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: family
     label: Family file
@@ -100,7 +100,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2019.csv in the same download) are for person
         records only; there are none for family records. Census's technical documentation
         (cpsmar19.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: person
     label: Person file
@@ -189,7 +189,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2020.csv in the same download) are for person
         records only; there are none for household records. Census's technical documentation
         (cpsmar20.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: family
     label: Family file
@@ -213,7 +213,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2020.csv in the same download) are for person
         records only; there are none for family records. Census's technical documentation
         (cpsmar20.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: person
     label: Person file
@@ -302,7 +302,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2021.csv in the same download) are for person
         records only; there are none for household records. Census's technical documentation
         (cpsmar21.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: family
     label: Family file
@@ -326,7 +326,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2021.csv in the same download) are for person
         records only; there are none for family records. Census's technical documentation
         (cpsmar21.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: person
     label: Person file
@@ -415,7 +415,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2022.csv in the same download) are for person
         records only; there are none for household records. Census's technical documentation
         (cpsmar22.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: family
     label: Family file
@@ -439,7 +439,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2022.csv in the same download) are for person
         records only; there are none for family records. Census's technical documentation
         (cpsmar22.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: person
     label: Person file
@@ -528,7 +528,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2023.csv in the same download) are for person
         records only; there are none for household records. Census's technical documentation
         (cpsmar23.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: family
     label: Family file
@@ -552,7 +552,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2023.csv in the same download) are for person
         records only; there are none for family records. Census's technical documentation
         (cpsmar23.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: person
     label: Person file
@@ -641,7 +641,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2024.csv in the same download) are for person
         records only; there are none for household records. Census's technical documentation
         (cpsmar24.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: family
     label: Family file
@@ -665,7 +665,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2024.csv in the same download) are for person
         records only; there are none for family records. Census's technical documentation
         (cpsmar24.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: person
     label: Person file
@@ -754,7 +754,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2025.csv in the same download) are for person
         records only; there are none for household records. Census's technical documentation
         (cpsmar25.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: family
     label: Family file
@@ -778,7 +778,7 @@ releases:
         (pwwgt1-pwwgt160, in asec_csv_repwgt_2025.csv in the same download) are for person
         records only; there are none for family records. Census's technical documentation
         (cpsmar25.pdf, "Generalized Variance Parameters") gives parameters for estimating standard
-        errors for people and families. Weights have two implied decimals, which an extract
+        errors of estimates for people, and for families, households or unrelated individuals. Weights have two implied decimals, which an extract
         divides out.
   - id: person
     label: Person file

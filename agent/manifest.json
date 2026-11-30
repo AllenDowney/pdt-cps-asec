@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.4",
- "inputs_sha256": "12589910cc42b6233c60b00072d09d92800c569df937550d430a8f6e8e60228e",
- "generator_sha256": "3c0907a5294e20edbc6ebbb7aa304751bb70bcac1efcd96e775fcab7608d983c",
+ "pdt_version": "0.2.6",
+ "inputs_sha256": "75e9d5574977e58c22c94a32fb4c5bc5198a7082a82f6cc703f966352d0e5f7c",
+ "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "cps-asec",
  "max_tokens": 20000,
  "shards": [
@@ -29,7 +29,7 @@
      "path": "shards/table/2019-household.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 1351
+     "tokens": 1427
     },
     {
      "path": "shards/table/2019-household.txt",
@@ -131,7 +131,7 @@
      "path": "shards/table/2020-household.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 1351
+     "tokens": 1427
     },
     {
      "path": "shards/table/2020-household.txt",
@@ -233,7 +233,7 @@
      "path": "shards/table/2021-household.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 1351
+     "tokens": 1427
     },
     {
      "path": "shards/table/2021-household.txt",
@@ -335,7 +335,7 @@
      "path": "shards/table/2022-household.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 1351
+     "tokens": 1427
     },
     {
      "path": "shards/table/2022-household.txt",
@@ -437,7 +437,7 @@
      "path": "shards/table/2023-household.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 1351
+     "tokens": 1427
     },
     {
      "path": "shards/table/2023-household.txt",
@@ -539,7 +539,7 @@
      "path": "shards/table/2024-household.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 1351
+     "tokens": 1427
     },
     {
      "path": "shards/table/2024-household.txt",
@@ -641,7 +641,7 @@
      "path": "shards/table/2025-household.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 1352
+     "tokens": 1428
     },
     {
      "path": "shards/table/2025-household.txt",

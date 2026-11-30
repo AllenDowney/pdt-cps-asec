@@ -51,7 +51,7 @@ META = ROOT / "metadata"
 DATASET = "cps-asec"
 
 RULE_VERSION = "0.1"
-LINK_RULE, LINK_RULE_VERSION = "cps_identical_dictionary", "0.1"
+LINK_RULE, LINK_RULE_VERSION = "cps_same_name", "0.2"
 
 
 def dictionary_source(release):
@@ -137,7 +137,8 @@ def dictionary_values(name, entry, source):
             values.append({"code": code, "label": label, "kind": "missing", "missing_types": types,
                            "origin": {"origin": "rule", "rule": "cps_missing_from_labels", "rule_version": RULE_VERSION,
                                       "source": source,
-                                      "note": "The dictionary doesn't mark missing codes; kind and type from the label."}})
+                                      "note": "Census's dictionary doesn't mark which codes are missing values; the code's label (such as "
+                                              "“niu” or “Not in universe”) says it is one, and of which kind."}})
         else:
             values.append({"code": code, "label": label, "kind": "valid"})
     if len(minmax) == 2:
@@ -168,6 +169,21 @@ def dictionary_values(name, entry, source):
 # ---------------------------------------------------------------- build
 
 SAME_AS = re.compile(r"^Same as (\w+)$", re.I)
+UNIVERSE_CODE = re.compile(r"^(\w+)\s*=\s*(-?\d+)$")
+
+
+def universe_plain(universe, table_entries, table):
+    """Rule cps_universe_from_codes: a universe stated as "VAR = n" (H_NUMPER's "H_HHTYPE = 1"), read with
+    the same dictionary's label for VAR and for its code n. None for any other form."""
+    m = UNIVERSE_CODE.match(universe.strip())
+    entry = table_entries.get(m.group(1)) if m else None
+    if not entry:
+        return None
+    label = dict((t, l) for t, l in value_rows(entry)).get(m.group(2))
+    if not label:
+        return None
+    unit = {"household": "Households", "family": "Families", "person": "People"}.get(table, "Records")
+    return f"{unit} where {m.group(1)} (“{entry['label']}”) is {m.group(2)}, “{label}”."
 FLAG_FOR = re.compile(r"Allocation flag for (\w+)\b")
 IMPLIED = re.compile(r"(\d+) implied decimal", re.I)
 
@@ -191,6 +207,9 @@ def build_variable(name, table, release, entry, col, measure, spec, table_entrie
     values, valid_range, notes = dictionary_values(name, entry, dd)
     if entry["universe"]:
         record["universe"] = entry["universe"]
+        plain = universe_plain(entry["universe"], table_entries, table)
+        if plain:
+            record["universe_plain"] = plain
     if notes:
         record["notes"] = "\n".join(notes)
     if values:
@@ -201,12 +220,14 @@ def build_variable(name, table, release, entry, col, measure, spec, table_entrie
     record["availability"] = [{"wave": release, "n": sum(1 for x in numbers if x not in missing)}]
     record["source_location"] = {"source": dd, "page": entry["page"], "anchor": name}
     fields = {"values": {"origin": "rule", "rule": "cps_dictionary_values", "rule_version": RULE_VERSION, "source": dd,
-                         "note": "Codes and labels from the dictionary's Values; ranges and described values go in valid_range."},
-              "availability": {"origin": "data_file", "source": dat, "note": "n counts the values that aren't missing codes."},
+                         "note": "Codes and labels as listed under Values in Census's data dictionary. Where the dictionary "
+                                 "describes a stretch of values instead of listing codes, it's under Valid range."},
+              "availability": {"origin": "data_file", "source": dat, "note": "The number of values in Census's data file that aren't missing-value codes."},
               "measure": hand}
     if "storage_type" in record:
         fields["storage_type"] = {"origin": "rule", "rule": "storage_type_from_values", "rule_version": RULE_VERSION,
-                                  "source": dat, "note": "integer if every value in the data is whole, else float."}
+                                  "source": dat, "note": "Census's dictionary doesn't declare a type. Whole numbers when every value in Census's "
+                                  "data file is a whole number, otherwise decimal numbers."}
     if valid_range:
         fields["valid_range"] = {"origin": "rule", "rule": "cps_dictionary_values", "rule_version": RULE_VERSION, "source": dd}
     if same:
@@ -221,7 +242,7 @@ def build_variable(name, table, release, entry, col, measure, spec, table_entrie
         record["variable_type"] = "imputation_flag"
         for f in ("flag_for", "variable_type"):
             fields[f] = {"origin": "rule", "rule": "cps_flag_from_label", "rule_version": RULE_VERSION, "source": dd,
-                         "note": "From the label, \"Allocation flag for <name>\"."}
+                         "note": "Read from the label, which has the form “Allocation flag for <name>”."}
     q = spec.get("questions", {}).get(name)
     if q:
         question = {"text": q["text"]}
@@ -230,6 +251,10 @@ def build_variable(name, table, release, entry, col, measure, spec, table_entrie
         record["questions"] = [question]
         fields["questions"] = {"origin": "publisher", "source": f"cps-asec-{release}-techdoc", "location": q["location"],
                                "note": "Quoted in the technical documentation; the item number is from the data dictionary's label."}
+    if "universe_plain" in record:
+        fields["universe_plain"] = {"origin": "rule", "rule": "cps_universe_from_codes", "rule_version": RULE_VERSION,
+                                    "source": dd, "note": "Census states the universe as a variable and a code; "
+                                    "the label and the code's meaning are from the same dictionary."}
     record["provenance"] = {"record": {"origin": "publisher", "source": dd}, "fields": fields}
     return record
 
@@ -258,8 +283,9 @@ def signature(entry):
 
 
 def link(a_rel, b_rel, table, name, a, b):
-    """Rule cps_identical_dictionary: same_item when the two dictionary entries match (range, label,
-    universe, codes and their labels), ignoring case and spacing. Otherwise the relations that hold:
+    """Rule cps_same_name: links a variable to the variable with the same name in the next ASEC year's file,
+    and compares their dictionary entries (range, label, universe, codes and their labels), ignoring case and
+    spacing. same_item when nothing differs; otherwise the relations that hold:
     codes_changed (a code added or dropped, or the range changed), labels_changed (the label, or the
     label of a code in both), universe_changed. Census has no crosswalk between ASEC years; it keeps a
     name for the same item, but doesn't say so."""
@@ -279,9 +305,12 @@ def link(a_rel, b_rel, table, name, a, b):
     out = {"from": ref(a_rel), "to": ref(b_rel), "relations": relations,
            "origin": {"origin": "rule", "rule": LINK_RULE, "rule_version": LINK_RULE_VERSION,
                       "source": dictionary_source(b_rel),
-                      "note": f"Compares the entries in the {a_rel} and {b_rel} data dictionaries "
-                              f"({dictionary_source(a_rel)}, {dictionary_source(b_rel)}): range, label, universe, and codes "
-                              "with their labels, ignoring case and spacing. Census doesn't assert this link."}}
+                      "note": f"Census keeps a variable's name from one ASEC year to the next but publishes no crosswalk, so "
+                              f"the rule links the variables with the same name, then compares their entries in the "
+                              f"{a_rel} and {b_rel} data dictionaries ({dictionary_source(a_rel)}, "
+                              f"{dictionary_source(b_rel)}): range, label, universe, and codes with their labels, "
+                              "ignoring case and spacing. Every difference it finds is listed as a change; the "
+                              "shared name is the basis for the link, not that the entries match."}}
     if relations != ["same_item"]:
         changes = []
         if sa["range"] != sb["range"]:
@@ -341,6 +370,9 @@ def main():
                 if a and b:
                     lk = link(a_rel, b_rel, table, name, a, b)
                     diff = lk.pop("_changes", None)
+                    note = (spec.get("link_notes") or {}).get(f"{table}/{name} {a_rel}->{b_rel}")
+                    if note:  # an observation in the data files, dated, beyond the dictionaries' comparison
+                        lk["note"] = " ".join(note.split())
                     links.append(lk)
                     if lk["relations"] != ["same_item"]:
                         changed.append(f"- `{table}/{name}` {a_rel} -> {b_rel}: {', '.join(lk['relations'])}; {diff}")

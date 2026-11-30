@@ -83,3 +83,14 @@ questions:
   A_HGA:
     text: "What is the highest level of school ... has completed or the highest degree ... has received?"
     location: "Glossary, \"Level of School Completed/Degree Received\""
+
+# Observations in Census's data files that the dictionaries' comparison can't show, added to a link's note.
+# Counted by pdt-cps-asec on 2026-11-29 from the converted 2019 and 2020 person files; not stated by Census.
+link_notes:
+  "person/PERLIS 2019->2020": >
+    Counted in Census's data files on 2026-11-29; Census doesn't state this. The 2019 file has no -1 code. The
+    239 children under 15 in it whose relationship to the reference person (A_EXPRRP) is foster child (11),
+    partner or roommate (13), or nonrelative without relatives (14) are all coded 1, below poverty level. In
+    2020 the same groups are coded -1, not in poverty universe: 213 of the 297 people coded -1. The other 84 are
+    nonrelatives with relatives (12) under 15. So a 2019 count of people below poverty from PERLIS includes
+    children that the 2020 universe leaves out.
