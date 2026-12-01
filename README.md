@@ -23,7 +23,15 @@ The public-use files are federal works, and Census states no terms of use on the
 
 ## How to get the data
 
-The files are listed in [`sources.yaml`](sources.yaml), with where to get each and its checksum.
+Start with [`USING.md`](USING.md). In short: install the shared library and `load` variables by name, from the data release, every year stacked:
+
+```python
+from pdt import load
+result = load("AllenDowney/pdt-cps-asec", ["A_AGE", "A_HGA"], table="person", design=True,
+              version="data-2026-11-30")
+```
+
+Census's own files are listed in [`sources.yaml`](sources.yaml), with where to get each and its checksum; the data release includes them unchanged.
 
 ## How to use the metadata
 

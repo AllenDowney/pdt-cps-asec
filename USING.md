@@ -13,14 +13,20 @@ Install the shared library, then load variables by name:
 pip install "publicdatatoolkit[data] @ git+https://github.com/AllenDowney/PublicDataToolkit@v0.2.15"
 ```
 
-Here there is no data release yet, so build the data from Census's files in a clone of this repository (`make download`, then `make data`), and load from the clone:
-
 ```python
 from pdt import load
-result = load("path/to/pdt-cps-asec", ["A_HGA", "HRSWK"], table="person", design=True)
+result = load(
+    "AllenDowney/pdt-cps-asec",
+    ["A_HGA", "HRSWK"],
+    table="person",
+    design=True,
+    version="data-2026-11-30",
+)
 result.data      # a pandas DataFrame
 print(result.report)
 ```
+
+`load` downloads the files it needs from this repository's data release `data-2026-11-30` (a GitHub release), checks each against the release's `manifest.json`, and caches it. Keep `version=` in your code so it reads the same data later; without it, `load` reads the latest data release and says so.
 
 With no `releases=`, `load` reads every current release (2019, 2020, 2021, 2022, 2023, 2024, 2025) and stacks them: one row per record, one column per variable, and a `release` column.
 
