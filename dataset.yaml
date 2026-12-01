@@ -48,6 +48,11 @@ dimensions:
     label: ASEC year
     note: Each release is one ASEC year. Income, poverty and work experience refer to the calendar year before it
       (the 2024 ASEC asks about 2023).
+    caution: >-
+      Census's technical documentation (cpsmar25, "Matching ASEC Files Across Years"): "only fifty percent of the
+      sample is included in two consecutive years." Consecutive ASEC years share about half their housing units,
+      under unrelated H_SEQ values, so stacked years aren't independent samples. Census's identifiers for matching
+      across years (H_IDNUM, PERIDNUM) aren't in this repository.
 releases:
 - id: '2019'
   label: CPS ASEC 2019 public-use file (income in 2018)
