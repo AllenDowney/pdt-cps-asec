@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.15",
+ "pdt_version": "0.3.1",
  "inputs_sha256": "184ee2b00ac514dec42266c1d0fed6d911647058cf0e9f1118ed39b74bea64bc",
- "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
+ "generator_sha256": "d27c38ec0f40c9aba200f8104e340ebfaf0785692f2a9cbc03f2b4658b5f77d0",
  "dataset": "cps-asec",
  "max_tokens": 20000,
  "shards": [
@@ -171,7 +171,7 @@
      "path": "shards/table/2020-family.txt",
      "form": "txt",
      "variables": 8,
-     "tokens": 309
+     "tokens": 308
     }
    ]
   },
@@ -273,7 +273,7 @@
      "path": "shards/table/2021-family.txt",
      "form": "txt",
      "variables": 8,
-     "tokens": 309
+     "tokens": 308
     }
    ]
   },
@@ -375,7 +375,7 @@
      "path": "shards/table/2022-family.txt",
      "form": "txt",
      "variables": 8,
-     "tokens": 309
+     "tokens": 308
     }
    ]
   },
@@ -477,7 +477,7 @@
      "path": "shards/table/2023-family.txt",
      "form": "txt",
      "variables": 8,
-     "tokens": 309
+     "tokens": 308
     }
    ]
   },
@@ -579,7 +579,7 @@
      "path": "shards/table/2024-family.txt",
      "form": "txt",
      "variables": 8,
-     "tokens": 309
+     "tokens": 308
     }
    ]
   },
@@ -681,7 +681,7 @@
      "path": "shards/table/2025-family.txt",
      "form": "txt",
      "variables": 8,
-     "tokens": 309
+     "tokens": 308
     }
    ]
   },
