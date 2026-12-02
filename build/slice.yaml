@@ -97,3 +97,29 @@ link_notes:
     2020 the same groups are coded -1, not in poverty universe: 213 of the 297 people coded -1. The other 84 are
     nonrelatives with relatives (12) under 15. So a 2019 count of people below poverty from PERLIS includes
     children that the 2020 universe leaves out.
+
+# Roles (STANDARD §4.1) the rule cps_asec_role leaves open: the same in every year. CPS's naming helps: PE
+# names are edited answers, PR names recodes, GE geography (the basic CPS documentation's conventions).
+roles:
+  author: Claude (PublicDataToolkit Task 82)
+  date: "2026-12-02"
+  entries:
+    A_AGE: {role: answer, note: "The respondent's age as reported for the household roster, edited; Census allocates missing ages (AXAGE)."}
+    A_SEX: {role: answer, note: "Sex as reported for the household roster; Census allocates missing values (AXSEX)."}
+    A_MARITL: {role: answer, note: "Marital status as reported; Census allocates missing values (PXMARITL)."}
+    A_EXPRRP: {role: answer, note: "Relationship to the reference person, the roster's question, in its expanded codes."}
+    PRDTRACE: {role: recode, note: "Census's race recode (a PR name) from the race question's answers; its flag is PXRACE1."}
+    PEMLR: {role: recode, note: "Census's \"Major labor force recode\", from the labor force questions."}
+    H_NUMPER: {role: recode, note: "The count of persons in the household, computed from the roster."}
+    FPERSONS: {role: recode, note: "The count of persons in the family, computed from the roster."}
+    FKIND: {role: recode, note: "Kind of family, classified by Census from the relationships in the roster."}
+    FTYPE: {role: recode, note: "Family type (primary, related or unrelated subfamily), classified by Census from the roster."}
+    HTOTVAL: {role: recode, note: "Total household income, summed by Census from its members' income items."}
+    FTOTVAL: {role: recode, note: "Total family income, summed by Census from its members' income items."}
+    PTOTVAL: {role: recode, note: "Total person income, summed by Census from the income items."}
+    PEARNVAL: {role: recode, note: "Total person earnings, summed by Census from the earnings items."}
+    FPOVCUT: {role: recode, note: "The family's poverty threshold, set by Census from its size and composition."}
+    PERLIS: {role: recode, note: "Poverty level, computed by Census from income and the poverty threshold."}
+    H_YEAR: {role: administrative, note: "The survey year, the same for every household in a release."}
+    GESTFIPS: {role: administrative, note: "The household's state, from its address in the sample, not asked."}
+    FL_665: {role: administrative, note: "Supplement interview status: whether the household completed the ASEC questions, which Census records."}

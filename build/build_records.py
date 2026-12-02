@@ -333,12 +333,48 @@ def link(a_rel, b_rel, table, name, a, b):
 
 # ---------------------------------------------------------------- main
 
+# Rule cps_asec_role (STANDARD §4.1): a record's role from what the build knows; slice.yaml `roles` (hand)
+# gives the rest, and may not repeat a name the rule settles.
+ROLE_RULE, ROLE_RULE_VERSION = "cps_asec_role", "0.1"
+
+
+def set_role(record, dataset, spec):
+    rel = next(r for r in dataset["releases"] if str(r["id"]) == record["release"])
+    tdef = next(t for t in rel["tables"] if t["id"] == record["table"])
+    weights = [w if isinstance(w, str) else w["name"] for w in (tdef.get("design") or {}).get("weights") or []]
+    name, label = record["name"], (record.get("label") or "").strip()
+    hand = (spec.get("roles") or {}).get("entries") or {}
+    rule = None
+    if name in (tdef.get("key") or []):
+        rule = "identifier", "In the table's key (dataset.yaml)."
+    elif record.get("measure") == "identifier":
+        rule = "identifier", "Identifies a record or points to one (its measure, slice.yaml)."
+    elif name in weights:
+        rule = "weight", "The design's weight (dataset.yaml)."
+    elif record.get("flag_for"):
+        rule = "flag", f"Census's allocation flag for {', '.join(record['flag_for'])}."
+    elif record.get("questions") or label.endswith("?"):
+        rule = "answer", "The dictionary or technical documentation gives the question asked."
+    if rule:
+        assert name not in hand, f"roles: {name} has a role by rule"
+        record["role"] = rule[0]
+        origin = {"origin": "rule", "rule": ROLE_RULE, "rule_version": ROLE_RULE_VERSION, "note": rule[1]}
+    elif name in hand:
+        record["role"] = hand[name]["role"]
+        origin = {"origin": "hand", "author": spec["roles"]["author"], "date": str(spec["roles"]["date"]),
+                  "note": " ".join(hand[name]["note"].split())}
+    else:
+        raise SystemExit(f"no role for {record['table']}/{name}: add it to slice.yaml `roles`")
+    record["provenance"].setdefault("fields", {})["role"] = origin
+
+
 def main():
     spec = yaml.safe_load((ROOT / "build" / "slice.yaml").read_text())
     import os
     if os.environ.get("RELEASES"):  # a partial build, e.g. RELEASES=2024,2025
         spec["releases"] = [r for r in spec["releases"] if r in os.environ["RELEASES"].split(",")]
     CACHE.mkdir(parents=True, exist_ok=True)
+    dataset = yaml.safe_load((ROOT / "dataset.yaml").read_text())
     by_key, entries, report, summary = {}, {}, [], []
     for release in spec["releases"]:
         dd = census_dictionary.parse(RAW / release / spec["dictionary"][release], CACHE)
@@ -361,6 +397,8 @@ def main():
                 records.append(rec)
                 by_key[(release, table, name)] = rec
                 entries[(release, table, name)] = entry
+            for rec in records:
+                set_role(rec, dataset, spec)
             write_jsonl(META / "releases" / release / table / "variables.jsonl", records)
             # C3 for the slice: every name is in both the dictionary and the CSV (read_csv_zip fails otherwise).
             summary.append(f"- {release} `{table}`: {len(records)} variables, {len(frame):,} rows; "
