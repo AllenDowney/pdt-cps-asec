@@ -43,6 +43,19 @@ terms:
   llm_processing: allowed
   reviewed_by: Allen Downey
   reviewed_on: '2026-11-29'
+pooling:
+  text: >
+    Census combines years by averaging estimates, not by pooling records: "Sometimes estimates for multiple years
+    are combined to improve precision", as the average of n consecutive years' estimates. Its standard error is
+    s/n, where s is the square root of the sum of each year's squared standard error plus 2r times the sum of the
+    products of consecutive years' standard errors; r, the correlation between consecutive years, is in Tables 15
+    and 16, and nonconsecutive years are uncorrelated. "The Census Bureau recommends the use of 3-year averages
+    to compare estimates across states and 2-year averages to evaluate changes in state income and poverty
+    estimates over time", and 3-year averages for certain small population subgroups. The 2014 questionnaire
+    redesign and the 2019 processing system "each mark the start of new time series for health insurance
+    estimates in the CPS ASEC, so data users should not create multiyear averages across these years."
+  source: cps-asec-2025-techdoc
+  location: "Appendix H, Accuracy of State Estimates and Standard Errors of Data for Combined Years (PDF pages 385, 388-389)"
 dimensions:
   wave:
     label: ASEC year
