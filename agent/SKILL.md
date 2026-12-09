@@ -21,7 +21,7 @@ Start with `USING.md` at the repository's root: how to install the library, get 
         ["A_HGA", "HRSWK"],
         table="person",
         design=True,
-        version="data-2026-11-30",
+        version="data-2026-12-08",
     )
 
 Variables have one name across releases (`metadata/lineages.jsonl`; `index.md` lists them first). `load` stacks the releases, types missing values, and returns a report saying where each column came from; read its cautions before combining releases. Don't write your own loop over releases or your own name map: `load` does that, from the records.

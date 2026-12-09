@@ -20,13 +20,13 @@ result = load(
     ["A_HGA", "HRSWK"],
     table="person",
     design=True,
-    version="data-2026-11-30",
+    version="data-2026-12-08",
 )
 result.data      # a pandas DataFrame
 print(result.report)
 ```
 
-`load` downloads the files it needs from this repository's data release `data-2026-11-30` (a GitHub release), checks each against the release's `manifest.json`, and caches it. Keep `version=` in your code so it reads the same data later; without it, `load` reads the latest data release and says so.
+`load` downloads the files it needs from this repository's data release `data-2026-12-08` (a GitHub release), checks each against the release's `manifest.json`, and caches it. Keep `version=` in your code so it reads the same data later; without it, `load` reads the latest data release and says so.
 
 With no `releases=`, `load` reads every current release (2019, 2020, 2021, 2022, 2023, 2024, 2025) and stacks them: one row per record, one column per variable, and a `release` column. The current releases are those of the data release you pin with `version=`, so they don't change under you; but a newer version can add one (the publisher's next survey period), so when you move to it, either name your releases with `releases=` or check the report's `releases` for what's new.
 
